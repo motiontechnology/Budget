@@ -108,6 +108,42 @@
 
         <!-- Panel Derecho: Tablas -->
         <div class="xl:col-span-3 flex flex-col gap-6">
+            <!-- SECCIÓN: CALENDARIO VISUAL DE FLUJO Y VENCIMIENTOS -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-white tracking-wide">CALENDARIO DE PAGOS</h2>
+                        <p id="calMesTitulo" class="text-xs text-slate-400 uppercase tracking-wider mt-0.5"></p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs">
+                        <span class="flex items-center gap-1.5 text-slate-300"><span
+                                class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Nómina / Ingreso</span>
+                        <span class="flex items-center gap-1.5 text-slate-300"><span
+                                class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Pago Pendiente</span>
+                        <span class="flex items-center gap-1.5 text-slate-300"><span
+                                class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> Pagado</span>
+                        <span class="flex items-center gap-1.5 text-slate-300"><span
+                                class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Ahorro</span>
+                    </div>
+                </div>
+
+                <!-- Encabezados días de la semana -->
+                <div
+                    class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400 uppercase pb-2 border-b border-slate-800">
+                    <div>Dom</div>
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mié</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sáb</div>
+                </div>
+
+                <!-- Cuadrícula dinámica de días -->
+                <div id="calendarioGrid" class="grid grid-cols-7 gap-2 mt-2">
+                    <!-- Renderizado por JS -->
+                </div>
+            </div>
 
             <!-- TABLA 1: INGRESOS Y EGRESOS PRINCIPALES -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl overflow-hidden">
