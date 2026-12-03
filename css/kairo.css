@@ -41,23 +41,18 @@ body {
     pointer-events: auto;
 }
 
-.brand-icon-placeholder {
-    display: grid;
+.brand-icon {
+    display: block;
     width: 3rem;
     height: 3rem;
     flex: none;
-    place-items: center;
-    border: 1px dashed rgb(148 163 184 / 45%);
     border-radius: 0.9rem;
-    background: rgb(15 23 42 / 72%);
-    color: rgb(148 163 184 / 70%);
-    font-size: 1.25rem;
-    transition: border-color 180ms ease, color 180ms ease;
+    object-fit: cover;
+    transition: box-shadow 180ms ease;
 }
 
-.brand-lockup:hover .brand-icon-placeholder {
-    border-color: rgb(103 232 249 / 75%);
-    color: rgb(103 232 249 / 90%);
+.brand-lockup:hover .brand-icon {
+    box-shadow: 0 0 0 2px rgb(103 232 249 / 75%);
 }
 
 .brand-name {
@@ -267,7 +262,7 @@ body {
         padding-top: 1.1rem;
     }
 
-    .brand-icon-placeholder {
+    .brand-icon {
         width: 2.6rem;
         height: 2.6rem;
         border-radius: 0.75rem;
