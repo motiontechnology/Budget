@@ -213,6 +213,8 @@ function renderizarTabla() {
   const tfoot = document.getElementById("tablaFooter");
   const tbodyAh = document.getElementById("tablaAhorroBody");
   const tfootAh = document.getElementById("tablaAhorroFooter");
+  renderizarResumenPagos();
+  renderizarCalendario();
 
   tbody.innerHTML = "";
   tbodyAh.innerHTML = "";
@@ -342,6 +344,115 @@ function renderizarTabla() {
       formatoMoneda.format(sumAhRestante);
   }
 }
+
+function renderizarResumenPagos() {
+  const proximosLista = document.getElementById("proximosPagosLista");
+  const proximosTotal = document.getElementById("proximosPagosTotal");
+  const quincenaLista = document.getElementById("pagosQuincenaLista");
+  const quincenaTotal = document.getElementById("pagosQuincenaTotal");
+  const quincenaPeriodo = document.getElementById("pagosQuincenaPeriodo");
+  if (
+    !proximosLista ||
+    !proximosTotal ||
+    !quincenaLista ||
+    !quincenaTotal ||
+    !quincenaPeriodo
+  ) {
+    return;
+  }
+
+  const hoy = new Date();
+  const inicioQuincena = hoy.getDate() <= 15 ? 1 : 16;
+  const finQuincena =
+    hoy.getDate() <= 15
+      ? 15
+      : new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+  const inicioISO = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(inicioQuincena).padStart(2, "0")}`;
+  const finISO = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(finQuincena).padStart(2, "0")}`;
+  const esGastoPendiente = (item) =>
+    item.estatus === "PENDIENTE" && item.balance === "NEGATIVO";
+  const pagosPendientes = transacciones
+    .filter(esGastoPendiente)
+    .sort((a, b) => a.fecha_de_pago.localeCompare(b.fecha_de_pago));
+  const pagosQuincena = transacciones
+    .filter(
+      (item) =>
+        item.balance === "NEGATIVO" &&
+        item.fecha_de_pago >= inicioISO &&
+        item.fecha_de_pago <= finISO,
+    )
+    .sort((a, b) => a.fecha_de_pago.localeCompare(b.fecha_de_pago));
+
+  const renderLista = (lista, items, vacio, limite) => {
+    lista.replaceChildren();
+    if (items.length === 0) {
+      const mensaje = document.createElement("li");
+      mensaje.className = "text-sm text-slate-500";
+      mensaje.textContent = vacio;
+      lista.appendChild(mensaje);
+      return;
+    }
+
+    items.slice(0, limite).forEach((item) => {
+      const fila = document.createElement("li");
+      fila.className =
+        "flex items-center justify-between gap-3 rounded-lg bg-slate-950/70 px-3 py-2";
+
+      const detalle = document.createElement("div");
+      detalle.className = "min-w-0";
+      const concepto = document.createElement("p");
+      concepto.className = "truncate text-sm font-medium text-slate-200";
+      concepto.textContent = item.nombre;
+      const fecha = document.createElement("p");
+      fecha.className = "text-xs text-slate-400";
+      const fechaCorta = new Date(
+        `${item.fecha_de_pago}T00:00:00`,
+      ).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+      fecha.textContent = `${fechaCorta} · ${item.estatus === "PAGADO" ? "Pagado" : "Pendiente"}`;
+      detalle.append(concepto, fecha);
+
+      const importe = document.createElement("span");
+      importe.className = "shrink-0 text-sm font-mono text-slate-200";
+      importe.textContent = formatoMoneda.format(item.monto_mensual);
+      fila.append(detalle, importe);
+      lista.appendChild(fila);
+    });
+
+    if (items.length > limite) {
+      const mas = document.createElement("li");
+      mas.className = "pt-1 text-xs text-slate-500";
+      mas.textContent = `y ${items.length - limite} pago(s) más`;
+      lista.appendChild(mas);
+    }
+  };
+
+  proximosTotal.textContent = formatoMoneda.format(
+    pagosPendientes.reduce((total, item) => total + item.monto_mensual, 0),
+  );
+  renderLista(
+    proximosLista,
+    pagosPendientes,
+    "No hay pagos pendientes.",
+    5,
+  );
+
+  const nombreMes = hoy.toLocaleDateString("es-MX", { month: "long" });
+  quincenaPeriodo.textContent = `${inicioQuincena}–${finQuincena} de ${nombreMes}`;
+  quincenaTotal.textContent = formatoMoneda.format(
+    pagosQuincena.reduce(
+      (total, item) =>
+        total + (item.estatus === "PENDIENTE" ? item.monto_mensual : 0),
+      0,
+    ),
+  );
+  renderLista(
+    quincenaLista,
+    pagosQuincena,
+    "No hay pagos programados para esta quincena.",
+    6,
+  );
+}
+
 function renderizarCalendario() {
   const grid = document.getElementById("calendarioGrid");
   const titulo = document.getElementById("calMesTitulo");

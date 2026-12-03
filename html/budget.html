@@ -85,6 +85,36 @@
 
         <!-- Panel Derecho: Tablas -->
         <div class="xl:col-span-3 flex flex-col gap-6">
+            <!-- Resumen de pagos -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" aria-label="Resumen de pagos">
+                <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-red-500 rounded-xl p-6 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-white tracking-wide">PRÓXIMOS PAGOS</h2>
+                            <p class="text-xs text-slate-400 mt-1">Pendientes por cubrir</p>
+                        </div>
+                        <span id="proximosPagosTotal" class="text-lg font-bold font-mono text-red-400">$0.00</span>
+                    </div>
+                    <ul id="proximosPagosLista" class="space-y-2" aria-live="polite">
+                        <li class="text-sm text-slate-500">Cargando pagos...</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-cyan-500 rounded-xl p-6 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-white tracking-wide">PAGOS DE ESTA QUINCENA</h2>
+                            <p id="pagosQuincenaPeriodo" class="text-xs text-slate-400 mt-1"></p>
+                        </div>
+                        <span id="pagosQuincenaTotal" class="text-lg font-bold font-mono text-cyan-400">$0.00</span>
+                    </div>
+                    <p class="mb-3 text-xs text-slate-500">Pendiente de pago en el periodo</p>
+                    <ul id="pagosQuincenaLista" class="space-y-2" aria-live="polite">
+                        <li class="text-sm text-slate-500">Cargando pagos...</li>
+                    </ul>
+                </div>
+            </section>
+
             <!-- SECCIÓN: CALENDARIO VISUAL DE FLUJO Y VENCIMIENTOS -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
                 <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
