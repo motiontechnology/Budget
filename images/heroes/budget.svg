@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1730"/><stop offset=".55" stop-color="#42657a"/><stop offset="1" stop-color="#f3b17f"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff4d7"/><stop offset="1" stop-color="#ffd18c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <circle cx="1510" cy="280" r="250" fill="url(#sun)"/><circle cx="1510" cy="280" r="108" fill="#ffe5b4"/>
+  <path fill="#55677a" d="M0 690h280V480h160v210h145V390h170v300h156V500h165v190h180V420h162v270h230v390H0z"/>
+  <path fill="#293d4e" d="M0 785h365V540h80v245h280V450h92v335h229V555h110v230h260V490h85v295h419v295H0z"/>
+  <g fill="#f5c691" opacity=".8"><path d="M310 522h20v42h-20zm0 78h20v42h-20zm453-108h20v42h-20zm0 78h20v42h-20zm437 27h20v42h-20zm0 78h20v42h-20zm432-118h20v42h-20zm0 78h20v42h-20z"/></g>
+  <path fill="#182735" d="M0 900q390-140 760 0t1160-20v200H0z"/>
+  <path fill="#020617" fill-opacity=".12" d="M0 0h1920v1080H0z"/>
+</svg>
